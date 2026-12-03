@@ -14,9 +14,7 @@ import { collection, getProduct, products, routes } from "@/lib/site-content";
  * Params are awaited outside <Suspense> so an unknown slug returns a real 404
  * on the first request. `ensureStatic` keeps the output static; `instant = false`
  * acknowledges that this route blocks on params (all slugs are prerendered).
- */
-export const ensureStatic = "navigation";
-export const instant = false;
+*/
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));

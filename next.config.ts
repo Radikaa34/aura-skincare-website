@@ -1,9 +1,19 @@
+
 import type { NextConfig } from "next";
 
+const repoName = "aura-skincare-website";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  cacheComponents: false,
+  partialPrefetching: false,
+
+  basePath: process.env.NODE_ENV === "production" ? `/${repoName}` : "",
+
+  images: {
+    unoptimized: true,
+  },
+
   turbopack: {
     rules: {
       "*.css": {
